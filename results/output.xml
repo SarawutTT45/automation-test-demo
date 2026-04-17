@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on darwin)" generated="2026-04-17T08:08:13.792604" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Orange Sarawut" source="/Users/teamtt/TestWebOrange/Test_Orange_Sarawut">
+<suite id="s1-s1" name="Results" source="/Users/teamtt/TestWebOrange/Test_Orange_Sarawut/results">
+<suite id="s1-s1-s1" name="Variables ORG" source="/Users/teamtt/TestWebOrange/Test_Orange_Sarawut/results/Variables_ORG">
+<suite id="s1-s1-s1-s1" name="Test Suite" source="/Users/teamtt/TestWebOrange/Test_Orange_Sarawut/results/Variables_ORG/Test_Suite.robot">
+<test id="s1-s1-s1-s1-t1" name="Dropdown Sort Test" line="39">
+<kw name="Login Web" owner="Testcase_Sauce">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-04-17T08:08:13.943275" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x10ca3fb60&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-04-17T08:08:13.942310" elapsed="0.001021"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-save-password-bubble</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-04-17T08:08:13.943419" elapsed="0.000190"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_experimental_option</arg>
+<arg>prefs</arg>
+<arg>${{ {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False} }}</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-04-17T08:08:13.943715" elapsed="0.000187"/>
+</kw>
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2026-04-17T08:08:13.945029" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>options=${options}</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2026-04-17T08:08:13.943964" elapsed="10.726266"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-04-17T08:08:24.671187" level="INFO">Opening url 'https://www.saucedemo.com/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-04-17T08:08:24.670823" elapsed="1.024724"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-17T08:08:25.696209" level="INFO">Typing text 'standard_user' into text field 'xpath=//*[@id="user-name"]'.</msg>
+<arg>${Username_Field}</arg>
+<arg>standard_user</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-17T08:08:25.695701" elapsed="0.065991"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-17T08:08:25.762042" level="INFO">Typing text 'secret_sauce' into text field 'xpath=//*[@id="password"]'.</msg>
+<arg>${Password_Field}</arg>
+<arg>secret_sauce</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-17T08:08:25.761830" elapsed="0.031827"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-04-17T08:08:25.794054" level="INFO">Clicking button 'xpath=//*[@id="login-button"]'.</msg>
+<arg>${Login_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-17T08:08:25.793812" elapsed="0.056073"/>
+</kw>
+<status status="PASS" start="2026-04-17T08:08:13.941923" elapsed="11.908112"/>
+</kw>
+<kw name="Dropdown Sort" owner="Testcase_Sauce">
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2026-04-17T08:08:25.851042" level="INFO">Selecting options from selection list 'xpath=//*[@class="product_sort_container"]' by value lohi.</msg>
+<arg>${Sort_Dropdown}</arg>
+<arg>${sort_option}</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2026-04-17T08:08:25.850877" elapsed="0.040390"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-04-17T08:08:26.300561" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="sort_lohi.png"&gt;&lt;img src="sort_lohi.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>sort_${sort_option}.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-04-17T08:08:25.891412" elapsed="0.409276"/>
+</kw>
+<arg>lohi</arg>
+<status status="PASS" start="2026-04-17T08:08:25.850392" elapsed="0.450395"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-04-17T08:08:26.301117" elapsed="0.077267"/>
+</kw>
+<status status="PASS" start="2026-04-17T08:08:13.940824" elapsed="12.437762"/>
+</test>
+<status status="PASS" start="2026-04-17T08:08:13.818754" elapsed="12.564063"/>
+</suite>
+<status status="PASS" start="2026-04-17T08:08:13.809873" elapsed="12.574307"/>
+</suite>
+<status status="PASS" start="2026-04-17T08:08:13.808811" elapsed="12.579072"/>
+</suite>
+<status status="PASS" start="2026-04-17T08:08:13.794852" elapsed="12.594126"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test Orange Sarawut" id="s1" pass="1" fail="0" skip="0">Test Orange Sarawut</stat>
+<stat name="Results" id="s1-s1" pass="1" fail="0" skip="0">Test Orange Sarawut.Results</stat>
+<stat name="Variables ORG" id="s1-s1-s1" pass="1" fail="0" skip="0">Test Orange Sarawut.Results.Variables ORG</stat>
+<stat name="Test Suite" id="s1-s1-s1-s1" pass="1" fail="0" skip="0">Test Orange Sarawut.Results.Variables ORG.Test Suite</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
