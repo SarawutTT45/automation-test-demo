@@ -34,7 +34,7 @@ End-to-end **UI test automation** for the [Swag Labs](https://www.saucedemo.com/
 The project is **modular** — separating Test Cases from the underlying implementation. This makes tests easy to read, maintain, and extend.
 
 ```
-results/Variables_ORG/
+tests/
 ├── Test_Suite.robot       ← Test Cases (high-level "what" to test)
 ├── Testcase_Sauce.robot   ← Reusable Keywords (the "how")
 └── VRB.robot              ← Page Variables (selectors, URLs, button locators)
@@ -60,7 +60,7 @@ results/Variables_ORG/
 
 ## Sample evidence
 
-A few screenshots auto-captured during test runs (see `results/` folder):
+A few screenshots auto-captured during test runs (see `screenshots/` folder):
 
 | Screenshot | Test |
 |---|---|
@@ -70,7 +70,7 @@ A few screenshots auto-captured during test runs (see `results/` folder):
 | `sort_lohi.png` / `sort_hilo.png` | Product sort order |
 | `twitter.png` / `facebook.png` / `linkedin.png` | Social media tab handoffs |
 
-The complete run report is in `results/report.html`.
+The complete run report is committed in `results/report.html` — open it in a browser to see the full test execution log with timings, screenshots, and pass/fail details.
 
 ## Tech stack
 
@@ -113,7 +113,7 @@ pip install selenium
 
 ```bash
 # From the repository root
-cd results/Variables_ORG
+cd tests
 
 robot Test_Suite.robot
 ```
@@ -138,15 +138,19 @@ Open `report.html` in a browser for the full test report:
 ```
 automation-test-demo/
 ├── ChromeOptions.py            # Python helper for Chrome configuration
-├── results/                    # Test artifacts (reports + screenshots)
-│   ├── Variables_ORG/
-│   │   ├── Test_Suite.robot    # Test case definitions
-│   │   ├── Testcase_Sauce.robot # Reusable keywords (Login Web, Add Order, etc.)
-│   │   └── VRB.robot           # Locators and variables
-│   ├── report.html             # Robot Framework summary report
+├── tests/                      # Test source code
+│   ├── Test_Suite.robot        # Test case definitions
+│   ├── Testcase_Sauce.robot    # Reusable keywords (Login Web, Add Order, etc.)
+│   └── VRB.robot               # Locators and variables
+├── screenshots/                # Auto-captured PNGs from test runs
+│   ├── cart_count_3.png
+│   ├── price_total.png
+│   ├── order_complete.png
+│   └── ...
+├── results/                    # Robot Framework execution reports (committed as evidence)
+│   ├── report.html             # Summary report
 │   ├── log.html                # Detailed execution log
-│   ├── output.xml              # Machine-readable results
-│   └── *.png                   # Auto-captured screenshots
+│   └── output.xml              # Machine-readable results
 └── README.md                   # You are here
 ```
 
